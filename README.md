@@ -100,6 +100,9 @@ SaludConex-Sistema-Prediccion-Inasistencias/
 │   │   ├── SaludConex — Presentación EP6.pptx
 │   │   └── SaludConex — Presentación EFT.pptx
 │   │
+│   ├── seguimiento/
+│   │   └── SaludConex_Carta_Gantt.xlsx
+│   │
 │   └── README.md
 │
 ├── notebooks/
@@ -171,7 +174,7 @@ Las capturas PNG y el PDF de evidencia se encuentran en `dashboard/`. Enlace al 
 
 El seguimiento se realizó en Trello: [SCY1102 — SaludConex | EP5 Ejecución y EP6 Presentación](https://trello.com/b/pEkdzrJa/scy1102-saludconex-ep5-ejecuci%C3%B3n-y-ep6-presentaci%C3%B3n).
 
-Según la exportación del tablero del **8 de noviembre de 2026**, había 69 tareas con responsable, de las cuales 58 estaban completadas (84,1 %): las 56 tareas de EP5 cerradas y 11 de las 13 tareas de EP6 pendientes, correspondientes a la presentación. Las seis desviaciones (D1 a D6) se registran en una lista aparte.
+Según la exportación del tablero del **8 de noviembre de 2026**, había 69 tareas con responsable, de las cuales 58 estaban completadas (84,1 %): las 56 tareas de EP5 cerradas y 11 de las 13 tareas de EP6 pendientes, correspondientes a la presentación. Las seis desviaciones (D1 a D6) se registran en una lista aparte. La carta Gantt con lo planificado y lo ejecutado en EP5, EP6 y el examen final está en `docs/seguimiento/SaludConex_Carta_Gantt.xlsx`.
 
 El avance ponderado sobre los siete entregables del plan EP3 (completo = 1, parcial = 0,5) es **85,7 %** después de la etapa final: E1 a E5 completos y E6 y E7 parciales, porque el piloto y la capacitación requieren usuarios reales.
 
