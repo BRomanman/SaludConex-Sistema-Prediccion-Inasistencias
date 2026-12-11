@@ -92,4 +92,4 @@ A pedido del equipo, el 11 de diciembre de 2026 se eliminaron de la versión act
 | `docs/informe/informe tecnico extra/INFORME TÉCNICO DE IMPLEMENTACIÓN.docx.pdf` | Versión extendida del informe EP5 |
 | `docs/caso/` (enunciado y README) | Material de la asignatura que no corresponde publicar en un repositorio público |
 
-Se agregó `docs/presentacion/SaludConex_Presentacion_EFT.pptx` y se actualizaron las referencias en el README, `docs/README.md` y los documentos de gestión y defensa.
+Se agregó `docs/presentacion/SaludConex_Presentacion_EFT.pdf` y se actualizaron las referencias en el README, `docs/README.md` y los documentos de gestión y defensa.

@@ -104,7 +104,7 @@ SaludConex-Sistema-Prediccion-Inasistencias/
 │   │   └── Gestion_del_Proyecto_EFT.md
 │   │
 │   ├── presentacion/
-│   │   └── SaludConex_Presentacion_EFT.pptx
+│   │   └── SaludConex_Presentacion_EFT.pdf
 │   │
 │   ├── seguimiento/
 │   │   ├── Registro_de_Cambios_EFT.md
@@ -190,7 +190,7 @@ El avance ponderado sobre los siete entregables del plan EP3 (completo = 1, parc
 | Documento | Contenido |
 |---|---|
 | `docs/informe/Informe_Ejecutivo_SaludConex_EFT.pdf` | Informe ejecutivo de la EFT |
-| `docs/presentacion/SaludConex_Presentacion_EFT.pptx` | Presentación final de la EFT |
+| `docs/presentacion/SaludConex_Presentacion_EFT.pdf` | Presentación final de la EFT |
 | `docs/gestion/Gestion_del_Proyecto_EFT.md` | Alcance, objetivos, CRISP-DM, requerimientos con MoSCoW, evaluación financiera, matriz de riesgos y análisis ético |
 | `docs/defensa/Evidencias_y_Defensa_EFT.md` | Evidencia que respalda cada indicador de la pauta, decisiones técnicas y preguntas para la defensa |
 | `docs/seguimiento/SaludConex_Carta_Gantt.xlsx` | Carta Gantt planificado versus ejecutado (EP5, EP6 y EFT) |
