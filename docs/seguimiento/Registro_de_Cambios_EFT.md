@@ -16,9 +16,9 @@ Revisión del repositorio hecha el 11 de diciembre de 2026 para la Evaluación F
 | `dashboard/README.md` | Describe bien las tres páginas | Decía que el enlace estaba pendiente; no aclaraba qué versión del modelo usa | Agregado el enlace y la aclaración de que usa el modelo de EP5 | Defensa integral |
 | `dashboard/capturas/`, `dashboard/evidencia/` | Cifras verificadas contra los CSV | Detalles visuales menores (ver pendientes) | Sin cambios | Defensa integral |
 | `docs/README.md` | Desactualizado | Mencionaba un archivo `Trello_Resumen.md` que no existe y no listaba informe ni presentación | Reescrito con las carpetas reales | Defensa integral |
-| `docs/caso/` | Enunciado y README correctos | El README advierte que el enunciado no debería publicarse sin autorización, y el repositorio es público | Sin cambios; queda como decisión del equipo | Defensa integral |
-| `docs/informe/` | Informe EP5, informe técnico e informe ejecutivo EFT | Los informes de EP1 a EP4 no están; no se encontraron afirmaciones de implementación real ni RUT | Agregado el informe ejecutivo EFT (versión sin RUT) | Todos |
-| `docs/presentacion/` | Presentación EP6 | Falta la presentación EFT | Pendiente del equipo | Defensa integral |
+| `docs/caso/` | Enunciado y README correctos | El README advierte que el enunciado no debería publicarse sin autorización, y el repositorio es público | Eliminado a pedido del equipo (ver sección 6) | Defensa integral |
+| `docs/informe/` | Informe EP5, informe técnico e informe ejecutivo EFT | Los informes de EP1 a EP4 no están; no se encontraron afirmaciones de implementación real ni RUT | Agregado el informe ejecutivo EFT (versión sin RUT); informe EP5 e informe técnico eliminados a pedido del equipo | Todos |
+| `docs/presentacion/` | Presentación EP6 | Falta la presentación EFT | Presentación EP6 eliminada y reemplazada por la EFT | Defensa integral |
 | `docs/seguimiento/` | No existía | Faltaba evidencia de planificado versus ejecutado | Agregada la carta Gantt actualizada | Alcance y metodología |
 | Gestión del proyecto | No había un documento con requerimientos, costos y riesgos en el repositorio | Brechas en financiera, riesgos, requerimientos, alcance y ética | Creado `docs/gestion/Gestion_del_Proyecto_EFT.md` | Financiera, riesgos, requerimientos, alcance, ética |
 | Evidencias y defensa | No existía | Faltaba relacionar evidencias con la pauta | Creado `docs/defensa/Evidencias_y_Defensa_EFT.md` | Defensa técnica e integral |
@@ -51,7 +51,7 @@ Modificados:
 - `docs/README.md`
 - `.gitattributes`
 
-No se eliminó ni movió ningún archivo de evidencia.
+No se eliminó ni movió ningún archivo de evidencia durante la auditoría. La limpieza posterior, pedida por el equipo, está en la sección 6.
 
 ## 4. Validación
 
@@ -70,8 +70,6 @@ No se eliminó ni movió ningún archivo de evidencia.
 
 Del equipo:
 
-- Exportar la presentación EFT a `docs/presentacion/`.
-- Decidir si el enunciado del caso puede seguir en un repositorio público (ver `docs/caso/README.md`).
 - Confirmar que el enlace de Looker Studio se puede abrir sin permisos especiales.
 - Actualizar el tablero de Trello (tareas de EP6, cierre de D3 y D5, tarjetas de la EFT, fechas).
 - Si se quiere, ajustar detalles del dashboard: etiqueta del puntaje promedio (0,48 es el promedio de todas las reservas, no solo de las de riesgo alto), gráfico de edad con dos ejes, colores de la torta.
@@ -82,3 +80,16 @@ Que requieren datos reales o al cliente:
 - Validación de requerimientos con un cliente real.
 - Cotizaciones formales y valor real de la hora médica para cerrar la evaluación financiera.
 - Repetir con datos reales la comparación con la regla simple y la auditoría de equidad, incluida la versión sin edad, comuna ni previsión.
+
+## 6. Limpieza de archivos
+
+A pedido del equipo, el 11 de diciembre de 2026 se eliminaron de la versión actual del repositorio los archivos que ya no corresponden a la entrega final. Siguen disponibles en el historial de git.
+
+| Archivo eliminado | Motivo |
+|---|---|
+| `docs/presentacion/SaludConex — Presentación EP6.pptx` | Reemplazada por la presentación EFT |
+| `docs/informe/Informe_SaludConex-short.pdf` | Informe de EP5; su contenido se retoma en el informe ejecutivo EFT |
+| `docs/informe/informe tecnico extra/INFORME TÉCNICO DE IMPLEMENTACIÓN.docx.pdf` | Versión extendida del informe EP5 |
+| `docs/caso/` (enunciado y README) | Material de la asignatura que no corresponde publicar en un repositorio público |
+
+Se agregó `docs/presentacion/SaludConex_Presentacion_EFT.pptx` y se actualizaron las referencias en el README, `docs/README.md` y los documentos de gestión y defensa.

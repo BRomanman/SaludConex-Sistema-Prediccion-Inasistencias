@@ -115,7 +115,7 @@ La fase 6 está incompleta: hay un dashboard funcionando con datos sintéticos, 
 
 ## 3. Requerimientos del cliente
 
-Los requerimientos salen del enunciado del caso (`docs/caso/Caso_2_SaludConex_Enunciado.pdf`) y de la planificación de EP3. **Ninguno fue validado con un cliente real**, porque SaludConex es ficticio. La validación posible fue contra las restricciones del enunciado y en las presentaciones con la docente. Con un cliente real correspondería un acta de validación en el hito H1.
+Los requerimientos salen del enunciado del Caso 2 de la asignatura (no se publica en el repositorio) y de la planificación de EP3. **Ninguno fue validado con un cliente real**, porque SaludConex es ficticio. La validación posible fue contra las restricciones del enunciado y en las presentaciones con la docente. Con un cliente real correspondería un acta de validación en el hito H1.
 
 La columna Origen indica de dónde viene cada uno: "Caso" si lo pide o restringe el enunciado, "EP3" si lo definió el equipo al planificar.
 
