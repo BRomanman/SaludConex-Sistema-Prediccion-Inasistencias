@@ -61,7 +61,12 @@ El notebook `notebooks/SaludConex_Mejoras_EFT.ipynb` reproduce el mismo pipeline
 | Equidad por tipo de previsión | Recall 69,9 % en Fonasa y 69,1 % en Isapre; sin diferencias relevantes. |
 | Equidad por comuna | Reservas alertadas entre 50,9 % y 63,5 % según comuna. |
 | Modelo sin comuna ni previsión | AUC-ROC 0,630, Recall 68,2 % y alertas por comuna entre 52,0 % y 57,1 %. Es la versión recomendada. |
-| Gradient Boosting y validación cruzada temporal (4 cortes) | AUC-ROC promedio 0,619 contra 0,617 de la Regresión Logística. No mejora; se mantiene la Regresión Logística. |
+| Gradient Boosting y validación cruzada temporal (4 cortes) | AUC-ROC promedio 0,619 contra 0,617 de la Regresión Logística. En prueba, Recall 60,9 % y Precision 24,5 %. No mejora; se mantiene la Regresión Logística. |
+| Equidad por edad, centro y especialidad | Reservas alertadas de 49,9 % (0 a 17 años) a 60,1 % (60 o más); Recall de 55,0 % en pediatría a 78,3 % en el centro Ñuñoa. Sin edad, el AUC-ROC queda en 0,632 y las alertas por edad se emparejan; se documenta como candidata para un piloto. |
+
+Las 5.241 alertas del modelo (umbral 0,453) y las 5.659 de la comparación no se contradicen: 5.659 son las reservas que alerta la regla simple, y para comparar con el mismo volumen se toman las 5.659 de mayor puntaje del mismo modelo (umbral equivalente 0,442). La cifra oficial del prototipo es 5.241.
+
+Los CSV de `outputs/` y el dashboard corresponden al modelo publicado en EP5, con comuna y previsión. Las versiones alternativas del notebook EFT documentan compromisos y no reemplazan esos resultados.
 
 **Interpretación del campo `Puntaje_Inasistencia`:** es un puntaje numérico de riesgo no calibrado, utilizado para ordenar reservas. Aunque está expresado entre 0 y 1, no debe leerse como una probabilidad real exacta de inasistencia.
 
@@ -96,11 +101,17 @@ SaludConex-Sistema-Prediccion-Inasistencias/
 │   │   ├── Informe_SaludConex-short.pdf
 │   │   └── Informe_Ejecutivo_SaludConex_EFT.pdf
 │   │
+│   ├── defensa/
+│   │   └── Evidencias_y_Defensa_EFT.md
+│   │
+│   ├── gestion/
+│   │   └── Gestion_del_Proyecto_EFT.md
+│   │
 │   ├── presentacion/
-│   │   ├── SaludConex — Presentación EP6.pptx
-│   │   └── SaludConex — Presentación EFT.pptx
+│   │   └── SaludConex — Presentación EP6.pptx
 │   │
 │   ├── seguimiento/
+│   │   ├── Registro_de_Cambios_EFT.md
 │   │   └── SaludConex_Carta_Gantt.xlsx
 │   │
 │   └── README.md
@@ -178,9 +189,20 @@ Según la exportación del tablero del **8 de noviembre de 2026**, había 69 tar
 
 El avance ponderado sobre los siete entregables del plan EP3 (completo = 1, parcial = 0,5) es **85,7 %** después de la etapa final: E1 a E5 completos y E6 y E7 parciales, porque el piloto y la capacitación requieren usuarios reales.
 
+## Documentación de gestión y defensa
+
+| Documento | Contenido |
+|---|---|
+| `docs/informe/Informe_Ejecutivo_SaludConex_EFT.pdf` | Informe ejecutivo de la EFT |
+| `docs/gestion/Gestion_del_Proyecto_EFT.md` | Alcance, objetivos, CRISP-DM, requerimientos con MoSCoW, evaluación financiera, matriz de riesgos y análisis ético |
+| `docs/defensa/Evidencias_y_Defensa_EFT.md` | Evidencia que respalda cada indicador de la pauta, decisiones técnicas y preguntas para la defensa |
+| `docs/seguimiento/SaludConex_Carta_Gantt.xlsx` | Carta Gantt planificado versus ejecutado (EP5, EP6 y EFT) |
+| `docs/seguimiento/Registro_de_Cambios_EFT.md` | Auditoría del repositorio y cambios de la revisión final |
+
 ## Limitaciones y uso responsable
 
-- El caso de SaludConex es ficticio y los 50.000 registros del dataset son sintéticos; no representan pacientes reales ni el funcionamiento real de una institución.
+- El caso de SaludConex es ficticio y los 50.000 registros del dataset son sintéticos; no representan pacientes reales ni el funcionamiento real de una institución. El proyecto es un prototipo con validación experimental, no un sistema implementado.
+- No se midió ninguna reducción real de inasistencias: eso requiere un piloto con datos reales.
 - Los resultados no deben extrapolarse a datos reales sin validación con datos autorizados y controles adicionales.
 - `Puntaje_Inasistencia` no está calibrado como probabilidad exacta.
 - La Precision es limitada; un número importante de alertas corresponde a reservas que finalmente sí asistieron.
