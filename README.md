@@ -51,6 +51,18 @@ Matriz de confusión (filas = resultado real, columnas = predicción):
 
 El modelo identifica alrededor del 70 % de las inasistencias del conjunto de prueba, pero su Precision de 22,9 % implica una cantidad importante de falsas alertas. Por ello, se plantea como prototipo de priorización, no como sistema de decisión automática.
 
+## Mejoras de la etapa final (EFT)
+
+El notebook `notebooks/SaludConex_Mejoras_EFT.ipynb` reproduce el mismo pipeline (los puntajes coinciden con el CSV de evaluación) y cierra los pendientes registrados como desviaciones D3 y D5:
+
+| Análisis | Resultado |
+|---|---|
+| Comparación con una regla simple (alertar si hay al menos una inasistencia previa) | Con las mismas 5.659 alertas, el modelo detecta 73,5 % de las inasistencias y la regla 71,6 %. AUC-ROC 0,630 contra 0,598. |
+| Equidad por tipo de previsión | Recall 69,9 % en Fonasa y 69,1 % en Isapre; sin diferencias relevantes. |
+| Equidad por comuna | Reservas alertadas entre 50,9 % y 63,5 % según comuna. |
+| Modelo sin comuna ni previsión | AUC-ROC 0,630, Recall 68,2 % y alertas por comuna entre 52,0 % y 57,1 %. Es la versión recomendada. |
+| Gradient Boosting y validación cruzada temporal (4 cortes) | AUC-ROC promedio 0,619 contra 0,617 de la Regresión Logística. No mejora; se mantiene la Regresión Logística. |
+
 **Interpretación del campo `Puntaje_Inasistencia`:** es un puntaje numérico de riesgo no calibrado, utilizado para ordenar reservas. Aunque está expresado entre 0 y 1, no debe leerse como una probabilidad real exacta de inasistencia.
 
 ## Estructura del repositorio
@@ -81,15 +93,19 @@ SaludConex-Sistema-Prediccion-Inasistencias/
 │   │
 │   ├── informe/
 │   │   ├── informe tecnico extra/
-│   │   └── Informe_SaludConex-short.docx.pdf
+│   │   ├── Informe_SaludConex-short.pdf
+│   │   └── Informe_Ejecutivo_SaludConex_EFT.pdf
 │   │
-│   ├── seguimiento/
+│   ├── presentacion/
+│   │   ├── SaludConex — Presentación EP6.pptx
+│   │   └── SaludConex — Presentación EFT.pptx
 │   │
 │   └── README.md
 │
 ├── notebooks/
 │   ├── README.md
-│   └── SaludConex_Implementacion_Tecnica_Final.ipynb
+│   ├── SaludConex.ipynb
+│   └── SaludConex_Mejoras_EFT.ipynb
 │
 ├── outputs/
 │   ├── evaluacion/
@@ -110,13 +126,15 @@ SaludConex-Sistema-Prediccion-Inasistencias/
 
 ### Revisar el notebook
 
-1. Abrir `notebooks/SaludConex_Implementacion_Tecnica_Final.ipynb` directamente en GitHub para consultar las celdas y resultados guardados.
+1. Abrir `notebooks/SaludConex.ipynb` directamente en GitHub para consultar las celdas y resultados guardados.
 2. Para ejecutarlo, abrirlo en **Google Colab**.
 3. Cargar el archivo `SaludConex_Datos_Sinteticos_50000.csv` cuando el notebook lo solicite, o ponerlo en el entorno de ejecución con ese nombre.
 4. Ejecutar las celdas en orden desde el inicio.
 5. Las celdas finales generan `SaludConex_Predicciones_Looker.csv` y `SaludConex_Evaluacion_Modelo.csv`.
 
 El notebook usa `google.colab.files` para la carga/descarga interactiva; por eso la ruta de ejecución recomendada es Google Colab. Las bibliotecas principales están listadas en `requirements.txt`.
+
+`notebooks/SaludConex_Mejoras_EFT.ipynb` lee el dataset desde `data/raw/` y el CSV de evaluación desde `outputs/evaluacion/` con rutas relativas. En Colab, clonar el repositorio o ajustar la variable `RUTA` de la primera celda.
 
 ### Archivos CSV
 
@@ -133,7 +151,7 @@ El dashboard se documenta en tres páginas:
 2. **Análisis de Reservas de Riesgo**
 3. **Evaluación del Modelo**
 
-Las capturas PNG y el PDF de evidencia se encuentran en `dashboard/`. El enlace web directo de Looker Studio todavía debe incorporarse en `dashboard/README.md`.
+Las capturas PNG y el PDF de evidencia se encuentran en `dashboard/`. Enlace al dashboard: [Looker Studio](https://datastudio.google.com/reporting/ede2ed46-e9da-4252-95a9-da02b138c71c).
 
 #### Vista previa
 
@@ -153,7 +171,9 @@ Las capturas PNG y el PDF de evidencia se encuentran en `dashboard/`. El enlace 
 
 El seguimiento se realizó en Trello: [SCY1102 — SaludConex | EP5 Ejecución y EP6 Presentación](https://trello.com/b/pEkdzrJa/scy1102-saludconex-ep5-ejecuci%C3%B3n-y-ep6-presentaci%C3%B3n).
 
-En la consulta del tablero del **6 de noviembre de 2026 (hora Chile)** se observaron 85 tarjetas: 50 completadas, 33 en planificación/pendientes, 1 en desviaciones y 1 bloqueada. Esto equivale a **58,8 % de tarjetas completadas por conteo simple**. No es el mismo indicador que el avance ponderado de entregables EP3 (78,6 %, redondeado a 79 %), porque utilizan unidades de cálculo diferentes. El detalle está en `docs/seguimiento/Trello_Resumen.md`.
+Según la exportación del tablero del **8 de noviembre de 2026**, había 69 tareas con responsable, de las cuales 58 estaban completadas (84,1 %): las 56 tareas de EP5 cerradas y 11 de las 13 tareas de EP6 pendientes, correspondientes a la presentación. Las seis desviaciones (D1 a D6) se registran en una lista aparte.
+
+El avance ponderado sobre los siete entregables del plan EP3 (completo = 1, parcial = 0,5) es **85,7 %** después de la etapa final: E1 a E5 completos y E6 y E7 parciales, porque el piloto y la capacitación requieren usuarios reales.
 
 ## Limitaciones y uso responsable
 
@@ -162,7 +182,7 @@ En la consulta del tablero del **6 de noviembre de 2026 (hora Chile)** se observ
 - `Puntaje_Inasistencia` no está calibrado como probabilidad exacta.
 - La Precision es limitada; un número importante de alertas corresponde a reservas que finalmente sí asistieron.
 - El prototipo solo prioriza una revisión preventiva. No cancela, bloquea ni niega consultas.
-- El análisis por comuna y previsión, la comparación con una regla histórica simple, el piloto con usuarios y la capacitación permanecen como actividades pendientes o mejoras futuras según el informe.
+- El análisis por comuna y previsión y la comparación con una regla simple se realizaron en la etapa final (`SaludConex_Mejoras_EFT.ipynb`). El piloto con usuarios y la capacitación siguen pendientes.
 
 ## Herramientas
 
