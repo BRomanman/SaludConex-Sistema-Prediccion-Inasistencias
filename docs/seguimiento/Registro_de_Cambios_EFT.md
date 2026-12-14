@@ -72,7 +72,6 @@ Del equipo:
 
 - Confirmar que el enlace de Looker Studio se puede abrir sin permisos especiales.
 - Actualizar el tablero de Trello (tareas de EP6, cierre de D3 y D5, tarjetas de la EFT, fechas).
-- Si se quiere, ajustar detalles del dashboard: etiqueta del puntaje promedio (0,48 es el promedio de todas las reservas, no solo de las de riesgo alto), gráfico de edad con dos ejes, colores de la torta.
 
 Que requieren datos reales o al cliente:
 
@@ -93,3 +92,15 @@ A pedido del equipo, el 11 de diciembre de 2026 se eliminaron de la versión act
 | `docs/caso/` (enunciado y README) | Material de la asignatura que no corresponde publicar en un repositorio público |
 
 Se agregó `docs/presentacion/SaludConex_Presentacion_EFT.pdf` y se actualizaron las referencias en el README, `docs/README.md` y los documentos de gestión y defensa.
+
+## 7. Ajustes al dashboard
+
+El 11 de diciembre de 2026 se corrigieron detalles de presentación del dashboard en Looker Studio. Los datos y las cifras no cambiaron.
+
+| Página | Cambio |
+|---|---|
+| Resumen General | Título "Umbral de clasificación" en el mismo formato que los demás; en la torta, riesgo alto en rojo y no alto en gris |
+| Análisis de Reservas de Riesgo | El indicador 0,48 pasó a llamarse "Puntaje promedio (todas las reservas)", porque es el promedio de las 9.443 reservas y no solo de las de riesgo alto |
+| Evaluación del Modelo | La página tenía el nombre "Página sin título" en el menú; la matriz de confusión mostraba nombres técnicos de columnas; el gráfico por grupo de edad mezclaba Recall con cantidad de reservas en dos ejes y ahora muestra solo el Recall |
+
+Se reemplazaron las tres capturas de `dashboard/capturas/` y el PDF de `dashboard/evidencia/` por la versión nueva.
